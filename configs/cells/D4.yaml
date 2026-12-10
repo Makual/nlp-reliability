@@ -1,0 +1,8 @@
+name: D4
+model_path: models/Qwen__Qwen2.5-1.5B-Instruct__merged_r16
+quant: bnb_nf4
+dtype: bfloat16
+adapter_path: null
+merged: true
+double_quant: true
+notes: fine-tune in 16-bit, merge, THEN quantize to NF4; compare against B4

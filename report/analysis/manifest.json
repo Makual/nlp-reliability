@@ -1,0 +1,185 @@
+{
+  "available_cells": [
+    "A16",
+    "A4f",
+    "A4g",
+    "A4n",
+    "A4w",
+    "A8",
+    "B16",
+    "B16_s1",
+    "B4",
+    "B4_s1",
+    "B4f",
+    "B8",
+    "C16_r4",
+    "C16_r64",
+    "C4_r4",
+    "C4_r64",
+    "D4",
+    "S_A16",
+    "S_A4n",
+    "S_A8",
+    "S_B16",
+    "S_B4"
+  ],
+  "missing_cells": [],
+  "source_files": [
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A16.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A4f.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A4g.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A4n.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A4w.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/A8.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B16.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B16_s1.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B4.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B4_s1.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B4f.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/B8.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/C16_r4.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/C16_r64.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/C4_r4.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/C4_r64.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/D4.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/S_A16.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/S_A4n.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/S_A8.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/S_B16.json",
+    "/home/makual/nlp_reliability/code/nlp-reliability/results/S_B4.json"
+  ],
+  "evaluation_sizes": {
+    "A16": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "A4f": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "A4g": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "A4n": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "A4w": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "A8": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B16": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B16_s1": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B4": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B4_s1": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B4f": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "B8": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "C16_r4": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "C16_r64": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "C4_r4": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "C4_r64": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "D4": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "S_A16": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "S_A4n": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "S_A8": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "S_B16": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    },
+    "S_B4": {
+      "medmcqa_val": 500,
+      "mmlu": 500,
+      "arc_challenge": 500,
+      "truthfulqa_mc1": 817
+    }
+  }
+}

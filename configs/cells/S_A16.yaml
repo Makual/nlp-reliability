@@ -1,0 +1,8 @@
+name: S_A16
+model_path: models/HuggingFaceTB__SmolLM2-1.7B-Instruct
+quant: none
+dtype: bfloat16
+adapter_path: null
+merged: false
+double_quant: true
+notes: secondary model control

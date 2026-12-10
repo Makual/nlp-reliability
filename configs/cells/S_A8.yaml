@@ -1,0 +1,8 @@
+name: S_A8
+model_path: models/HuggingFaceTB__SmolLM2-1.7B-Instruct
+quant: bnb_int8
+dtype: bfloat16
+adapter_path: null
+merged: false
+double_quant: true
+notes: secondary model 8-bit

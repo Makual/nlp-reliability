@@ -1,0 +1,8 @@
+name: C4_r64
+model_path: models/Qwen__Qwen2.5-1.5B-Instruct
+quant: bnb_nf4
+dtype: bfloat16
+adapter_path: runs/B4_r64_s0
+merged: false
+double_quant: true
+notes: QLoRA r=64, NF4

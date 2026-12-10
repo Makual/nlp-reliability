@@ -1,0 +1,8 @@
+name: A16
+model_path: models/Qwen__Qwen2.5-1.5B-Instruct
+quant: none
+dtype: bfloat16
+adapter_path: null
+merged: false
+double_quant: true
+notes: 'control: 16-bit, no adaptation'

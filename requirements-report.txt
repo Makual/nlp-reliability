@@ -1,0 +1,3 @@
+# Optional CPU-only report generation; core training dependencies are unchanged.
+reportlab==5.1.3
+pypdf==7.3.1

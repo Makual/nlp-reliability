@@ -1,0 +1,8 @@
+name: B16_s1
+model_path: models/Qwen__Qwen2.5-1.5B-Instruct
+quant: none
+dtype: bfloat16
+adapter_path: runs/B16_r16_s1
+merged: false
+double_quant: true
+notes: seed 1, for seed-noise estimation

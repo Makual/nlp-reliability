@@ -1,0 +1,8 @@
+name: A4f
+model_path: models/Qwen__Qwen2.5-1.5B-Instruct
+quant: bnb_fp4
+dtype: bfloat16
+adapter_path: null
+merged: false
+double_quant: true
+notes: 4-bit FP4, zero-shot; isolates the data type vs NF4

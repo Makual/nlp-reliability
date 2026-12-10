@@ -1,0 +1,65 @@
+{
+ "args": {
+  "staging": "/home/makual/nlp_reliability",
+  "model": "models/Qwen__Qwen2.5-1.5B-Instruct",
+  "quant": "bnb_nf4",
+  "dtype": "bfloat16",
+  "rank": 16,
+  "alpha": null,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "n_train": 3000,
+  "batch_size": 4,
+  "grad_accum": 2,
+  "max_length": 768,
+  "seed": 0,
+  "out": "/home/makual/nlp_reliability/runs/B4_r16_s0",
+  "merge_to": null
+ },
+ "alpha": 32,
+ "trainable_params": 18464768,
+ "total_params": 907081216,
+ "train_seconds": 986.5,
+ "train_loss_final": 1.1534842274983723,
+ "loss_curve": [
+  1.4198,
+  1.1502,
+  1.231,
+  1.2207,
+  1.2258,
+  1.1616,
+  1.1828,
+  1.1067,
+  1.1316,
+  1.117,
+  1.1179,
+  1.0742,
+  1.1029,
+  1.0017,
+  1.0584
+ ],
+ "loss_first_last": [
+  1.4198,
+  1.0584
+ ],
+ "env": {
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "transformers": "4.57.3",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.16.0",
+  "datasets": "5.0.1",
+  "numpy": "2.5.5"
+ },
+ "load_info": {
+  "load_seconds": 6.2,
+  "quant": "bnb_nf4",
+  "dtype": "bfloat16",
+  "serving_bits": 4,
+  "adapter": null,
+  "n_params": 888616448,
+  "gpu": "NVIDIA L40"
+ }
+}

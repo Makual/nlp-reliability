@@ -1,0 +1,9 @@
+{
+ "method": "gptq",
+ "scheme": "W4A16",
+ "n_calib": 256,
+ "seconds": 491.0,
+ "source_model": "models/Qwen__Qwen2.5-1.5B-Instruct",
+ "calibration_corpus": "wikitext-2-raw-v1 train (never an eval set)",
+ "library": "llmcompressor"
+}
