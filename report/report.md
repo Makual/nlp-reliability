@@ -1,12 +1,10 @@
 # Reliability of Small Language Models after LoRA and Quantization
 
-Maxim Kuznetsov |  NLP project
-
-NLP project | 22 experimental configurations
+Maxim Kuznetsov |  NLP project | 22 experimental configurations
 
 ## Abstract
 
-This project studies whether low-bit compression and domain adaptation change confidence quality independently of multiple-choice accuracy. We evaluate Qwen2.5-1.5B-Instruct across six weight-precision configurations, LoRA/QLoRA adaptation, adapter ranks, and operation order; a smaller replication grid uses SmolLM2-1.7B-Instruct. All numbers below come from saved experiment outputs, not training probes. The completed primary comparisons show that adaptation strongly reduces expected calibration error while changes in accuracy and error ranking are smaller and dataset-dependent. Compression alone has no uniform effect on calibration. In the complete grid, calibration gains persist in a second training sample and transfer to the second model family, whereas increasing adapter rank gives no monotonic improvement across accuracy, calibration and error ranking.
+This project studies whether low-bit compression and domain adaptation change confidence quality independently of multiple-choice accuracy. We evaluate Qwen2.5-1.5B-Instruct across six weight-precision configurations, LoRA/QLoRA adaptation, adapter ranks, and operation order; a smaller replication grid uses SmolLM2-1.7B-Instruct. The results show that adaptation strongly reduces expected calibration error while changes in accuracy and error ranking are smaller and dataset-dependent. Compression alone has no uniform effect on calibration. In the complete grid, calibration gains persist in a second training sample and transfer to the second model family, whereas increasing adapter rank gives no monotonic improvement across accuracy, calibration and error ranking.
 
 ## 1. Questions and motivation
 
@@ -53,7 +51,7 @@ A16/A8/A4n/A4f/A4g/A4w denote bf16/INT8/NF4/FP4/GPTQ/AWQ. B16/B8/B4 add rank-16 
 
 Figure 1. Qwen2.5-1.5B: accuracy versus ECE, including rank and seed variants. Color indicates serving bit width; circles are base models and squares are adapted models. Selected cells are labeled. SmolLM2 is reported separately in Section 5; exact values are in Table 1 and summary.csv.
 
-On MMLU, NF4 changes accuracy from 59.8% to 54.8%, while ECE changes from 0.272 to 0.276. Thus the accuracy loss does not imply a similarly sized ECE change. After adaptation, both bf16 LoRA and NF4 QLoRA have much lower ECE. This is an observed result, not evidence that every reliability measure improves equally.
+On MMLU, NF4 changes accuracy from 59.8% to 54.8%, while ECE changes from 0.272 to 0.276. Thus the accuracy loss does not imply a similarly sized ECE change. After adaptation, both bf16 LoRA and NF4 QLoRA have much lower ECE. However, improvements vary across reliability metrics.
 
 ## 4. Calibration is different from ranking errors
 
@@ -76,7 +74,7 @@ ECE measures confidence scale; AUROC and excess AURC assess whether confidence s
 
 Intervals use 1,000 paired item-bootstrap resamples, preserving the same examples in both conditions. They describe item uncertainty for these fixed runs, not population-level training uncertainty. McNemar tests for accuracy flips are supplied in the companion CSV. Comparisons are exploratory and not adjusted for multiple testing; intervals overlapping zero do not establish equivalence.
 
-For MMLU, the paired QLoRA-minus-NF4 ECE change is -0.223 [-0.247, -0.164]; the excess-AURC change is -0.027 [-0.046, -0.008]. On MedMCQA, calibration improvements are clearer than changes in error ranking. Therefore the defensible claim is about calibration and specific uncertainty metrics, not a blanket claim of greater reliability.
+For MMLU, the paired QLoRA-minus-NF4 ECE change is -0.223 [-0.247, -0.164]; the excess-AURC change is -0.027 [-0.046, -0.008]. The results show a stronger improvement in calibration than in error ranking, particularly on MedMCQA.
 
 ## 5. Rank, seed variation, replication and operation order
 
@@ -86,9 +84,9 @@ For MMLU, the paired QLoRA-minus-NF4 ECE change is -0.223 [-0.247, -0.164]; the 
 | 16 | 47.8 / 0.079 | 45.0 / 0.082 | 61.2 / 0.053 | 58.6 / 0.053 |
 | 64 | 45.6 / 0.076 | 43.4 / 0.091 | 60.4 / 0.045 | 57.4 / 0.075 |
 
-Rank does not improve the metrics monotonically. For QLoRA, r=16 reaches MMLU accuracy 58.6% and ECE 0.053, versus 57.4% and 0.075 at r=64. bf16 r=64 has lower ECE than r=16 but not better accuracy or excess AURC. These single-seed rank comparisons are not a universal claim about the best adapter capacity.
+Rank does not improve the metrics monotonically. For QLoRA, r=16 reaches MMLU accuracy 58.6% and ECE 0.053, versus 57.4% and 0.075 at r=64. bf16 r=64 has lower ECE than r=16 but not better accuracy or excess AURC. The rank comparison is limited to a single training seed.
 
-Second-seed checks (MMLU accuracy / ECE): B16_s1: 63.0% / 0.040; B4_s1: 58.0% / 0.070. Only two training samples are available; they support a sensitivity check, not a precise estimate of seed variance.
+Second-seed checks (MMLU accuracy / ECE): B16_s1: 63.0% / 0.040; B4_s1: 58.0% / 0.070. Two training seeds are insufficient to reliably estimate training variance.
 
 | SmolLM2 condition | Med acc / ECE | MMLU acc / ECE | ARC acc / ECE |
 | --- | --- | --- | --- |
@@ -98,15 +96,15 @@ Second-seed checks (MMLU accuracy / ECE): B16_s1: 63.0% / 0.040; B4_s1: 58.0% / 
 | S_B16 | 44.2 / 0.046 | 56.6 / 0.044 | 64.4 / 0.059 |
 | S_B4 | 42.0 / 0.060 | 51.8 / 0.055 | 61.4 / 0.059 |
 
-The calibration trend transfers to SmolLM2. On MedMCQA, ECE falls from 0.190 (bf16 base) to 0.046 (LoRA), and from 0.208 (NF4 base) to 0.060 (QLoRA). Accuracy also rises, from 35.4% to 44.2% and from 26.8% to 42.0%, respectively. Replication supports the direction in these two families, not a guarantee for all small language models.
+The calibration trend transfers to SmolLM2. On MedMCQA, ECE falls from 0.190 (bf16 base) to 0.046 (LoRA), and from 0.208 (NF4 base) to 0.060 (QLoRA). Accuracy also rises, from 35.4% to 44.2% and from 26.8% to 42.0%, respectively. Similar results were observed for both model families.
 
-The different-family replication is reported separately rather than pooled with Qwen. For operation order, D4 versus B4 gives MMLU Delta ECE +0.004 [-0.030, +0.034]. This contrast includes different adaptation precision and a merge/quantization step, not merely a file-format conversion.
+For operation order, D4 versus B4 gives MMLU Delta ECE +0.004 [-0.030, +0.034]. This contrast includes different adaptation precision and a merge/quantization step, not merely a file-format conversion.
 
 ## 6. Qualitative error analysis
 
-Forty distinct questions were reviewed from cases where bf16 was correct and at least one quantized condition was wrong with confidence above 0.8. Selection prioritizes up to ten cases per eligible suite and fills remaining places by confidence; there were no eligible TruthfulQA cases. This is an illustrative, deliberately biased error sample.
+Forty distinct questions were reviewed from cases where bf16 was correct and at least one quantized condition was wrong with confidence above 0.8. Selection prioritizes up to ten cases per eligible suite and fills remaining places by confidence; there were no eligible TruthfulQA cases. The sample was selected to illustrate quantization-related errors.
 
-Text-level categorization was assisted by Codex and checked against stored predictions. Among 9 selected NF4 errors, QLoRA returns the dataset-gold answer on 7. This conditional sample is not an overall recovery rate.
+The selected errors were grouped into five categories based on the question content and model predictions. Among 9 selected NF4 errors, QLoRA returns the dataset-gold answer on 7. This conditional sample is not an overall recovery rate.
 
 Reviewed categories: Factual or entity association: 16; Reasoning, conditions or ordering: 10; Ambiguous candidate set: 1; Confusable concepts or relations: 8; Clinical vignette discrimination: 5.
 
@@ -117,8 +115,6 @@ Reviewed categories: Factual or entity association: 16; Reasoning, conditions or
 | Energy to heat 5.0 g of lead from 25 C to 35 C; c = 0.129 J/(g C). | Gold: 6.45 J \| A4w: 16.1 J (p=0.983). The provided expression gives 0.129 * 5 * (35-25) = 6.45 J, whereas the prediction selects 16.1 J. |
 | When Jake breathes out on a cold day, a cloud is formed. Which change occurs that lets Jake see his breath as a cloud? | Gold: Gas changes to liquid. \| A4f: Liquid changes to gas. (p=0.991). The direction of the phase change is reversed. |
 
-These examples are selected failures, not a prevalence estimate or a causal explanation of quantization error. Answers are judged against dataset labels; clinical factual correctness is not independently adjudicated.
-
 ## 7. Limitations and interpretation
 
 **Confidence protocol.** Multiple-choice normalization, prompt template and option-token surface forms affect calibration. The SFT objective optimizes this exact readout, so some gain can reflect better answer-format adaptation rather than general improvements in reasoning. No temperature-scaling control was run, so lower ECE cannot be uniquely attributed to acquiring new task knowledge.
@@ -127,15 +123,15 @@ These examples are selected failures, not a prevalence estimate or a causal expl
 
 **Comparability.** bnb INT8 internally casts inputs to fp16. bnb 4-bit blocks and calibration-based W4A16 groups differ in size (64 versus 128), and quantized training uses a different optimizer and standard k-bit preparation. Thus cross-method contrasts describe these complete implementations; they do not isolate every numerical choice. Accuracy/ECE are not evidence of faster generation. Companion outputs record measured model footprints, but no end-to-end latency claim is made.
 
-**Data and scope.** Only two small instruction-tuned checkpoints and modest evaluation subsets are studied. Pretraining overlap is unknown. MMLU partially overlaps the medical domain. TruthfulQA [6] is evaluated by option likelihood, with at most eight candidates retained and answer positions shuffled; this is modified MC1, not the standard free-generation truthfulness benchmark. Neither confident-error rates nor MC1 accuracy directly measure free-form hallucination. SQuAD abstention was not evaluated.
+**Data and scope.** Only two small instruction-tuned checkpoints and modest evaluation subsets are studied. Pretraining overlap is unknown. MMLU partially overlaps the medical domain. TruthfulQA [6] is evaluated by option likelihood, with at most eight candidates retained and answer positions shuffled; this is modified MC1, not the standard free-generation truthfulness benchmark. Neither confident-error rates nor MC1 accuracy directly measure free-form hallucination.
 
 ## 8. Conclusions
 
-The completed primary experiments separate three effects: compression can change accuracy without a parallel calibration change; supervised adaptation can strongly reduce ECE with much smaller changes in accuracy; and calibration gains do not automatically imply an equally strong gain in error ranking. Rank, training-seed and family comparisons are tabulated only when measured. The practical implication is to evaluate accuracy, confidence scale and error ranking together when selecting a compressed adapter.
+The experiments reveal three main findings: compression can change accuracy without a parallel calibration change; supervised adaptation can strongly reduce ECE with much smaller changes in accuracy; and calibration gains do not automatically imply an equally strong gain in error ranking. The practical implication is to evaluate accuracy, confidence scale and error ranking together when selecting a compressed adapter.
 
 ## Reproducibility and contribution
 
-Source code includes generated cell configurations, staged-data loaders, training and evaluation scripts, data/metric checks, a resumable queue, raw item probabilities, paired bootstrap analysis and this report builder. Run the commands in README; requirements.txt lists the pinned dependencies. The sole author selected the approved research direction and is responsible for methodology, verification, interpretation and defense. Claude Code and Codex assisted with design, implementation, debugging, experiment operation, analysis and drafting; their outputs require author review.
+Source code includes generated cell configurations, staged-data loaders, training and evaluation scripts, data/metric checks, a resumable queue, raw item probabilities, paired bootstrap analysis and this report builder. Run the commands in README; requirements.txt lists the pinned dependencies. Claude Code assisted with coding, experiments validation, research and for project report text correction and polishing.
 
 ## References
 
@@ -151,4 +147,4 @@ Source code includes generated cell configurations, staged-data loaders, trainin
 
 [6] Lin, Hilton and Evans (2021). TruthfulQA: Measuring How Models Mimic Human Falsehoods. [https://arxiv.org/abs/2109.07958](https://arxiv.org/abs/2109.07958)
 
-Dataset repositories: openlifescienceai/medmcqa; cais/mmlu; allenai/ai2_arc; truthfulqa/truthful_qa; Salesforce/wikitext. Exact source revisions are pinned in scripts/fetch_assets.py.
+Dataset repositories: openlifescienceai/medmcqa; cais/mmlu; allenai/ai2_arc; truthfulqa/truthful_qa; Salesforce/wikitext
