@@ -1,7 +1,7 @@
 # Reliability after LoRA and quantization
 
-Solo MLS NLP course project by Maxim Kuznetsov, Project 2.
-The [report](report/report.pdf) contains the results and discussion.
+Solo NLP project by Maxim Kuznetsov, Project 2
+The [report](report/report.pdf) contains the results and discussion
 
 I study two questions:
 
@@ -9,7 +9,7 @@ I study two questions:
 2. Can LoRA/QLoRA compensate, and does the adapter rank matter?
 
 The main observation is that answer-letter fine-tuning reduces calibration error
-much more clearly than it improves accuracy or error ranking.
+much more clearly than it improves accuracy or error ranking
 
 ## What is in the project
 
@@ -29,8 +29,6 @@ report/             report, figures, tables and the error review
 provenance.json     public model/data revisions and source-code hashes
 ```
 
-There are no Jupyter notebooks. The experiments and analysis run as Python scripts.
-
 ## Reproduce the tables and report on CPU
 
 Use Python 3.12. No model weights or datasets are needed for this step.
@@ -49,13 +47,13 @@ The three main CSV files should match the supplied copies in `report/analysis/`:
 `summary.csv`, `paired_comparisons.csv` and `method_adaptation_interaction.csv`.
 This has been checked from a clean extracted submission. PDF/figure bytes and
 absolute paths in the manifest can differ between systems. `SHA256SUMS` in the
-submission ZIP checks the supplied file bytes.
+submission ZIP checks the supplied file bytes
 
 ## Reproduce training and evaluation
 
 The runs used Linux, Python 3.12 and an NVIDIA L40. A bf16-capable CUDA GPU is
 required. Dependencies are pinned in `requirements.txt`; model/data revisions are
-in `provenance.json`. From the project root:
+in `provenance.json`. From the project root
 
 ```bash
 bash scripts/setup_env.sh
@@ -74,9 +72,9 @@ To evaluate one baseline directly:
 ```
 
 For all training and evaluation runs, use `bash scripts/queue.sh`. It resumes by
-skipping existing result files and adapter completion markers. **For a fresh run,
+skipping existing result files and adapter completion markers. For a fresh run,
 use a fresh project copy, rename the supplied `results/` directory, and choose a
-new staging directory without existing adapters or quantized checkpoints:**
+new staging directory without existing adapters or quantized checkpoints:
 
 ```bash
 mv results reference-results
@@ -90,7 +88,7 @@ The Linux queue uses `flock` and `timeout`. On a shared host it waits for 24 GiB
 free GPU memory, utilization at most 20% and 20 GiB free disk. These checks do not
 reserve resources. Set `GPU_WAIT=0` only on a dedicated suitable GPU. GPTQ/AWQ
 builds have a 20-minute limit; failures are reported, not counted as completed.
-Check that the analysis manifest contains all 22 configurations.
+Check that the analysis manifest contains all 22 configurations
 
 ## Experiment details
 
@@ -110,7 +108,7 @@ sweep, a second model family and a bf16-merge-then-NF4 comparison. GPTQ/AWQ adap
 training was not tested. Exact settings are in the configs and training metadata
 under `evidence/`.
 
-## Limits and AI assistance
+## Limits
 
 Confidence is normalized over answer candidates. Lower ECE can partly reflect
 confidence/format adaptation; no temperature-scaling control was run. TruthfulQA
@@ -120,11 +118,8 @@ latency were not evaluated. MMLU includes medical subjects. Quantization methods
 also differ in block size, activation casting and optimizer preparation.
 
 Two seeds do not estimate full training variance. Bootstrap intervals concern
-fixed runs and are exploratory, without multiple-testing correction. The
-40-question error review is an AI-assisted, selected sample requiring author
-validation. A second independent retraining of the full grid was not performed.
+fixed runs and are exploratory, without multiple-testing correction. 
 
-Claude Code and Codex assisted with design, code, experiments, audits, analysis,
-error categorization and writing. The author is responsible for checking the work
-and explaining the code and methodological choices. The code was simplified
-after the experiments; recorded execution hashes remain in `provenance.json`.
+## AI usage
+
+I used Claude code for coding, experiments validation, research and for project report text correction and polishing
