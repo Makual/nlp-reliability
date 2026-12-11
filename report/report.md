@@ -1,8 +1,8 @@
 # Reliability of Small Language Models after LoRA and Quantization
 
-Maxim Kuznetsov | MLS NLP course project | 10 December 2026
+Maxim Kuznetsov |  NLP project
 
-MLS NLP course project | 22 experimental configurations
+NLP project | 22 experimental configurations
 
 ## Abstract
 
