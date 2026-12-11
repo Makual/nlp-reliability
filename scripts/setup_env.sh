@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python3 -m venv "$HOME/venv_nlp"
+python3.12 -m venv "$HOME/venv_nlp"
 "$HOME/venv_nlp/bin/python" -m pip install -r requirements.txt
 
 "$HOME/venv_nlp/bin/python" - <<'CHECK'

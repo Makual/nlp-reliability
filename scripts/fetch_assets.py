@@ -1,90 +1,53 @@
-"""Download the public models and datasets at the revisions in provenance.json."""
+"""Download the exact public model and dataset revisions used in the experiments."""
 
 import argparse
-import json
-from pathlib import Path
-import sys
-import traceback
-
 from huggingface_hub import snapshot_download
 
-MODEL_PATTERNS = [
-    "*.safetensors",
-    "*.json",
-    "*.txt",
-    "*.model",
-    "*.py",
-]
-
+# Fixed source commits keep a later download from changing the experiment.
 MODELS = [
-    "Qwen/Qwen2.5-1.5B-Instruct",       # primary
-    "HuggingFaceTB/SmolLM2-1.7B-Instruct",  # secondary (ungated, different family)
+    ('Qwen/Qwen2.5-1.5B-Instruct', '989aa7980e4cf806f80c7fef2b1adb7bc71aa306'),
+    ('HuggingFaceTB/SmolLM2-1.7B-Instruct', '31b70e2e869a7173562077fd711b654946d38674'),
 ]
 
-# (repo_id, allow_patterns) -- keep each download minimal
+# Dataset, source commit, files to download.
 DATASETS = [
-    ("openlifescienceai/medmcqa", None),            # SFT domain + in-domain test
-    ("cais/mmlu", ["all/*"]),                       # OOD calibration
-    ("allenai/ai2_arc", ["ARC-Challenge/*"]),       # OOD reasoning
-    ("truthfulqa/truthful_qa", None),               # modified MC1
-    ("Salesforce/wikitext", ["wikitext-2-raw-v1/*"]),  # GPTQ/AWQ calibration corpus
+    ('openlifescienceai/medmcqa', '91c6572c454088bf71b679ad90aa8dffcd0d5868', None),
+    ('cais/mmlu', 'c30699e8356da336a370243923dbaf21066bb9fe', ['all/*']),
+    ('allenai/ai2_arc', '210d026faf9955653af8916fad021475a3f00453', ['ARC-Challenge/*']),
+    ('truthfulqa/truthful_qa', '741b8276f2d1982aa3d5b832d3ee81ed3b896490', None),
+    ('Salesforce/wikitext', 'b08601e04326c79dfdd32d625aee71d232d685c3', ['wikitext-2-raw-v1/*']),
 ]
 
+MODEL_PATTERNS = ["*.safetensors", "*.json", "*.txt", "*.model", "*.py"]
 
-def fetch(kind, repo_id, out_root, allow_patterns, revision=None):
-    local_dir = f"{out_root}/{kind}/{repo_id.replace('/', '__')}"
-    print(f"\n=== {kind}: {repo_id} -> {local_dir}", flush=True)
-    try:
-        snapshot_download(
-            repo_id=repo_id,
-            repo_type="dataset" if kind == "datasets" else "model",
-            local_dir=local_dir,
-            allow_patterns=allow_patterns,
-            max_workers=8,
-            revision=revision,
-        )
-        print(f"OK   {repo_id}", flush=True)
-        return True
-    except Exception:
-        print(f"FAIL {repo_id}", flush=True)
-        traceback.print_exc()
-        return False
+
+def fetch(kind, repo, revision, patterns, out):
+    destination = f"{out}/{kind}/{repo.replace('/', '__')}"
+    print(f"Downloading {repo} at {revision}", flush=True)
+    snapshot_download(
+        repo_id=repo,
+        repo_type="dataset" if kind == "datasets" else "model",
+        revision=revision,
+        local_dir=destination,
+        allow_patterns=patterns,
+        max_workers=8,
+    )
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True, help="staging root")
-    ap.add_argument("--models-only", action="store_true")
-    ap.add_argument("--datasets-only", action="store_true")
-    ap.add_argument("--provenance", default=str(Path(__file__).resolve().parents[1] / "provenance.json"),
-                    help="use recorded source commits when this file exists")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", required=True)
+    kinds = parser.add_mutually_exclusive_group()
+    kinds.add_argument("--models-only", action="store_true")
+    kinds.add_argument("--datasets-only", action="store_true")
+    args = parser.parse_args()
 
-    revisions = {}
-    if Path(args.provenance).exists():
-        manifest = json.loads(Path(args.provenance).read_text())
-        for asset, records in manifest["assets"].items():
-            commits = {r["commit"] for r in records}
-            if len(commits) != 1:
-                raise ValueError(f"source revision is not unique: {asset}: {commits}")
-            revisions[asset] = next(iter(commits))
-        print("Using asset revisions from", args.provenance, flush=True)
-
-    failed = []
     if not args.datasets_only:
-        for repo in MODELS:
-            if not fetch("models", repo, args.out, MODEL_PATTERNS,
-                         revisions.get("models/" + repo.replace("/", "__"))):
-                failed.append(repo)
+        for repo, revision in MODELS:
+            fetch("models", repo, revision, MODEL_PATTERNS, args.out)
     if not args.models_only:
-        for repo, pats in DATASETS:
-            if not fetch("datasets", repo, args.out, pats,
-                         revisions.get("datasets/" + repo.replace("/", "__"))):
-                failed.append(repo)
-
-    print("\n=== SUMMARY ===", flush=True)
-    print("failed:", failed if failed else "none", flush=True)
-    sys.exit(1 if failed else 0)
+        for repo, revision, patterns in DATASETS:
+            fetch("datasets", repo, revision, patterns, args.out)
 
 
 if __name__ == "__main__":

@@ -22,11 +22,9 @@ src/scorer.py        answer-letter and candidate-text scoring
 src/run_eval.py      evaluation of one configuration
 src/metrics.py      calibration and uncertainty metrics
 configs/cells/      the 22 configurations used in the report
-scripts/            asset download, quantization, run queue and analysis
-tests/              metric, data, token-scoring and queue checks
+scripts/            downloads, checks, quantization, run queue and analysis
 results/            per-question probabilities, labels and metrics
 report/             report, figures, tables and the error review
-provenance.json     public model/data revisions and source-code hashes
 ```
 
 ## Reproduce the tables and report on CPU
@@ -36,9 +34,10 @@ Use Python 3.12. No model weights or datasets are needed for this step.
 ```bash
 python3.12 -m venv .venv-analysis
 source .venv-analysis/bin/activate
-python -m pip install -r requirements-analysis.txt
-python -m tests.test_metrics
-python -m tests.test_analysis
+# Install only the CPU/report packages from requirements.txt.
+python -m pip install numpy==2.5.5 pandas==3.1.1 pyarrow==26.0.1 \
+    matplotlib==3.11.2 PyYAML==6.0.4 reportlab==5.1.3 pypdf==7.3.1
+python scripts/check.py
 python scripts/analyze.py --out report/reproduced-analysis
 python scripts/build_report.py --analysis report/reproduced-analysis --out report/reproduced-report.pdf
 ```
@@ -46,23 +45,22 @@ python scripts/build_report.py --analysis report/reproduced-analysis --out repor
 The three main CSV files should match the supplied copies in `report/analysis/`:
 `summary.csv`, `paired_comparisons.csv` and `method_adaptation_interaction.csv`.
 This has been checked from a clean extracted submission. PDF/figure bytes and
-absolute paths in the manifest can differ between systems. `SHA256SUMS` in the
-submission ZIP checks the supplied file bytes
+absolute paths in the analysis manifest can differ between systems.
 
 ## Reproduce training and evaluation
 
 The runs used Linux, Python 3.12 and an NVIDIA L40. A bf16-capable CUDA GPU is
-required. Dependencies are pinned in `requirements.txt`; model/data revisions are
-in `provenance.json`. From the project root
+required. Direct dependencies are pinned in `requirements.txt`; exact model/data
+commits are pinned in `scripts/fetch_assets.py`. From the project root
 
 ```bash
 bash scripts/setup_env.sh
 export PY="$HOME/venv_nlp/bin/python"
 export STAGING="$HOME/nlp_reliability"
 "$PY" scripts/fetch_assets.py --out "$STAGING"
-"$PY" -m tests.test_data --staging "$STAGING"
-"$PY" -m tests.test_option_boundary
-"$PY" -m tests.test_queue
+"$PY" scripts/check.py --staging "$STAGING" \
+    --tokenizer "$STAGING/models/Qwen__Qwen2.5-1.5B-Instruct" \
+    --tokenizer "$STAGING/models/HuggingFaceTB__SmolLM2-1.7B-Instruct"
 ```
 
 To evaluate one baseline directly:
@@ -105,8 +103,8 @@ Check that the analysis manifest contains all 22 configurations
 
 The grid includes matched NF4/FP4 adaptation, two training samples/seeds, a rank
 sweep, a second model family and a bf16-merge-then-NF4 comparison. GPTQ/AWQ adapter
-training was not tested. Exact settings are in the configs and training metadata
-under `evidence/`.
+training was not tested. Exact settings are in `configs/cells/`, the training
+script defaults and the explicit commands in `scripts/queue.sh`.
 
 ## Limits
 

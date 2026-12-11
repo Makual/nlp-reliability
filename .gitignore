@@ -22,11 +22,3 @@ presentation/.build/
 *.pt
 *.pth
 *.ckpt
-evidence/live/
-evidence/previous-smoke/
-evidence/superseded-option-boundary/
-evidence/takeover-*.json
-evidence/completion-*.json
-evidence/requirements-audit-*.json
-evidence/reproducibility-recheck-*.json
-evidence/code-cleanup-*.json

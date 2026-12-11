@@ -254,9 +254,8 @@ def main():
         "is to evaluate accuracy, confidence scale and error ranking together when selecting a compressed adapter.")
     head("Reproducibility and contribution")
     add("Source code includes generated cell configurations, staged-data loaders, training and evaluation scripts, "
-        "metric tests, a resumable queue, raw item probabilities, paired bootstrap analysis and this report builder. "
-        "Run the commands in README; requirements.txt pins the GPU environment and requirements-report.txt adds "
-        "PDF dependencies. The sole author selected the approved research direction and is responsible for "
+        "data/metric checks, a resumable queue, raw item probabilities, paired bootstrap analysis and this report builder. "
+        "Run the commands in README; requirements.txt lists the pinned dependencies. The sole author selected the approved research direction and is responsible for "
         "methodology, verification, interpretation and defense. Claude Code and Codex assisted with design, "
         "implementation, debugging, experiment operation, analysis and drafting; their outputs require author review.")
     head("References")
@@ -269,7 +268,7 @@ def main():
     for i,(text,url) in enumerate(refs,1):
         add(f'[{i}] {escape(text)} <link href="{url}" color="#245a85">{url}</link>',small=True)
     add("Dataset repositories: openlifescienceai/medmcqa; cais/mmlu; allenai/ai2_arc; truthfulqa/truthful_qa; "
-        "Salesforce/wikitext. Source revisions and artifact identifiers are preserved in provenance.json when available.",small=True)
+        "Salesforce/wikitext. Exact source revisions are pinned in scripts/fetch_assets.py.",small=True)
 
     out = Path(args.out); out.parent.mkdir(parents=True,exist_ok=True)
     def footer(canvas, doc):
