@@ -1,7 +1,7 @@
 # Reliability after LoRA and quantization
 
 Solo NLP project by Maxim Kuznetsov, Project 2
-The [report](report/report.pdf) contains the results and discussion
+The [report](report/report.md) contains the results and discussion
 
 I study two questions:
 
@@ -24,7 +24,7 @@ src/metrics.py      calibration and uncertainty metrics
 configs/cells/      the 22 configurations used in the report
 scripts/            downloads, checks, quantization, run queue and analysis
 results/            per-question probabilities, labels and metrics
-report/             report, figures, tables and the error review
+report/             Markdown report, figures, tables and the error review
 ```
 
 ## Reproduce the tables and report on CPU
@@ -34,17 +34,17 @@ Use Python 3.12. No model weights or datasets are needed for this step.
 ```bash
 python3.12 -m venv .venv-analysis
 source .venv-analysis/bin/activate
-# Install only the CPU/report packages from requirements.txt.
+# Install only the CPU packages from requirements.txt.
 python -m pip install numpy==2.5.5 pandas==3.1.1 pyarrow==26.0.1 \
-    matplotlib==3.11.2 PyYAML==6.0.4 reportlab==5.1.3 pypdf==7.3.1
+    matplotlib==3.11.2 PyYAML==6.0.4
 python scripts/check.py
 python scripts/analyze.py --out report/reproduced-analysis
-python scripts/build_report.py --analysis report/reproduced-analysis --out report/reproduced-report.pdf
+python scripts/build_report.py --analysis report/reproduced-analysis --out report/reproduced-report.md
 ```
 
 The three main CSV files should match the supplied copies in `report/analysis/`:
 `summary.csv`, `paired_comparisons.csv` and `method_adaptation_interaction.csv`.
-This has been checked from a clean extracted submission. PDF/figure bytes and
+This has been checked from a clean extracted submission. Figure bytes and
 absolute paths in the analysis manifest can differ between systems.
 
 ## Reproduce training and evaluation
