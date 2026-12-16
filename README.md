@@ -109,11 +109,7 @@ script defaults and the explicit commands in `scripts/queue.sh`.
 ## Limits
 
 Confidence is normalized over answer candidates. Lower ECE can partly reflect
-confidence/format adaptation; no temperature-scaling control was run. TruthfulQA
-uses length-normalized option likelihood with at most eight candidates, so it is
-modified MC1, not a free-form hallucination measurement. SQuAD abstention and
-latency were not evaluated. MMLU includes medical subjects. Quantization methods
-also differ in block size, activation casting and optimizer preparation.
+confidence/format adaptation; no temperature-scaling control was run. 
 
 Two seeds do not estimate full training variance. Bootstrap intervals concern
 fixed runs and are exploratory, without multiple-testing correction. 
